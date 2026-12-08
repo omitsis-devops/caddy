@@ -56,6 +56,12 @@ a test server, and merge only then.
 silently pick up their changes. `caddy-docker-proxy` and `caddy-cloudflare-ip` are not pinned
 yet.
 
+**`golang.org/x/net` is pinned too** (`--with golang.org/x/net/http2@<version>`: xcaddy needs a
+package, and the module has no root one; `http2` is one Caddy already imports). Caddy's own
+requirement lagged behind a fixed vulnerability (2026-12-08, THINKSDEVO-194: v0.60.0, fixed in
+v0.62.0); drop the line once Caddy requires a fixed version itself. `scripts/update-plugins.sh`
+bumps it with the plugins.
+
 **Keeping them updated.** `.github/workflows/update-plugins.yml` runs on the 1st of each month
 (or by hand from the Actions tab). It runs `scripts/update-plugins.sh`, which asks the Go module
 proxy for each pinned plugin's latest version, and opens a pull request from a
