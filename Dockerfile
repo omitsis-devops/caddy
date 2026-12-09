@@ -11,6 +11,12 @@ RUN xcaddy build \
 
 FROM caddy:latest
 
+# The official image's Alpine packages (libssl3, busybox...) lag behind fixes Alpine already
+# ships: upgrade them at every build (THINKSDEVO-224). REFRESH changes on every CI build (its
+# tag), so the layer cache, keyed on the base images, never skips the upgrade.
+ARG REFRESH=manual
+RUN echo "refresh ${REFRESH}" >/dev/null && apk upgrade --no-cache
+
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 
 CMD ["caddy", "docker-proxy"]

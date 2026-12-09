@@ -9,6 +9,10 @@ to `main`, every Monday at 03:00 UTC (to pick up upstream `caddy` releases) and 
 There is no path filter, so even a docs-only push rebuilds and republishes. A push to `main`
 ships to every server. Don't push without the user's go-ahead.
 
+The final stage runs `apk upgrade` on every build (THINKSDEVO-224), with the `REFRESH` build
+argument that the workflow sets to the build tag, so it is never cached: keep both if you touch
+the `Dockerfile` or the workflow.
+
 ## Plugins
 
 The plugins are pinned in the `Dockerfile` (except `caddy-docker-proxy` and

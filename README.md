@@ -47,6 +47,12 @@ The GitHub Action rebuilds and pushes on every push to `main`, and on a weekly s
 (Mondays 3 AM) to pick up upstream `caddy` releases even without a commit here.
 Built for `linux/amd64` and `linux/arm64/v8`.
 
+**Alpine packages are upgraded at every build** (`apk upgrade` in the final stage, THINKSDEVO-224).
+The official `caddy` image is only republished with a Caddy release, so its Alpine packages
+(`libssl3`, `busybox`…) lag behind fixes Alpine already ships, and the security scan saw them on
+every server. The workflow passes the build tag as the `REFRESH` build argument, so the layer
+cache never skips that step.
+
 **A push to `main` reaches every server.** It publishes `:latest`, which servers pull on their
 own. Test changes on a branch first (pushes to other branches build nothing), build the image on
 a test server, and merge only then.
