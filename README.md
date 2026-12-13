@@ -68,6 +68,11 @@ requirement lagged behind a fixed vulnerability (2026-12-08, THINKSDEVO-194: v0.
 v0.62.0); drop the line once Caddy requires a fixed version itself. `scripts/update-plugins.sh`
 bumps it with the plugins.
 
+**`github.com/klauspost/compress` is pinned too**, for the same reason: Caddy's own requirement
+stayed on v1.20.1 (CVE-2026-116591, zstd denial of service, fixed in v1.20.2) after the fix was out
+(2026-12-13, seen by the security scan on every server). Drop the line once Caddy requires a fixed
+version itself; `scripts/update-plugins.sh` bumps it with the plugins.
+
 **Keeping them updated.** `.github/workflows/update-plugins.yml` runs on the 1st of each month
 (or by hand from the Actions tab). It runs `scripts/update-plugins.sh`, which asks the Go module
 proxy for each pinned plugin's latest version, and opens a pull request from a
