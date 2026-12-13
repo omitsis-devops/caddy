@@ -7,7 +7,8 @@ RUN xcaddy build \
     --with github.com/monobilisim/caddy-ip-list@99b5136d338f \
     --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.1 \
     --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@v0.15.1 \
-    --with golang.org/x/net/http2@v0.63.0
+    --with golang.org/x/net/http2@v0.63.0 \
+    --with github.com/klauspost/compress@v1.20.5
 
 FROM caddy:latest
 
