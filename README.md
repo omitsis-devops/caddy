@@ -65,7 +65,8 @@ yet.
 **`golang.org/x/net` is pinned too** (`--with golang.org/x/net/http2@<version>`: xcaddy needs a
 package, and the module has no root one; `http2` is one Caddy already imports). Caddy's own
 requirement lagged behind a fixed vulnerability (2026-12-08, THINKSDEVO-194: v0.60.0, fixed in
-v0.62.0); drop the line once Caddy requires a fixed version itself. `scripts/update-plugins.sh`
+v0.62.0) and again on 2026-12-17 (THINKSDEVO-348: CVE-2026-97044 and CVE-2026-97047, fixed in
+v0.64.0); drop the line once Caddy requires a fixed version itself. `scripts/update-plugins.sh`
 bumps it with the plugins.
 
 **`github.com/klauspost/compress` is pinned too**, for the same reason: Caddy's own requirement
